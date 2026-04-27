@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Category</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+<div class="container mt-4 text-center">
+
+  <!-- Back Button -->
+  <button onclick="goBack()" class="btn btn-secondary mb-3">⬅ Back</button>
+
+  <h2 id="title"></h2>
+
+  <!-- Upload Button -->
+<button class="btn btn-success mb-3" onclick="toggleForm()">➕ Add Photo</button>
+
+<!-- Upload Form (hidden) -->
+<div id="uploadBox" class="card p-3 mb-4" style="display:none;">
+  <h5>Add New Image</h5>
+  <form id="uploadForm">
+    <input name="title" placeholder="Title" class="form-control mb-2" required>
+    <input type="file" name="image" class="form-control mb-2" required>
+    <textarea name="description" placeholder="Description" class="form-control mb-2"></textarea>
+    <button class="btn btn-primary w-100">Upload</button>
+  </form>
+</div>
+
+<div id="content" class="row mt-4"></div>
+
+</div>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imgModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <img id="modalImg" class="img-fluid">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const type = params.get('type');
+
+  $('#title').text(type.toUpperCase());
+
+  // Load data
+  $.get('/data/' + type, function(data){
+    let html = '';
+    data.forEach(i => {
+      html += `
+      <div class="col-md-4 mb-4">
+        <div class="card shadow animate">
+          <img src="${i.image}" class="card-img-top" onclick="showImage('${i.image}')">
+          <div class="card-body">
+            <h5>${i.title}</h5>
+            <p>${i.description || ''}</p>
+          </div>
+        </div>
+      </div>`;
+    });
+    $('#content').html(html);
+  });
+
+  // Back button
+  function goBack() {
+    window.location.href = '/';
+  }
+
+  // Show image in modal
+  function showImage(src) {
+    $('#modalImg').attr('src', src);
+    new bootstrap.Modal(document.getElementById('imgModal')).show();
+  }
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

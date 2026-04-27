@@ -1,0 +1,22 @@
+body {
+  background-size: cover;
+  text-align: center;
+}
+
+/* slider image */
+.slide-img {
+  height: 350px;
+  object-fit: cover;
+}
+
+/* gallery image */
+.gallery-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* hover */
+img:hover {
+  transform: scale(1.05);
+  transition: 0.3s;
+}
